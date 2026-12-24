@@ -511,6 +511,10 @@ void WeaselPanel::DoPaint() {
         m_pD2D->SetBrushColor(m_style.separator_color);
         m_pD2D->dc->DrawLine(D2D1::Point2F(x1, y), D2D1::Point2F(x2, y),
                              m_pD2D->m_pBrush.Get(), 1.0f);
+        m_pD2D->SetBrushColor(0xFFFCFCFC);
+        m_pD2D->dc->DrawLine(D2D1::Point2F(x1, y + 1.0f),
+                             D2D1::Point2F(x2, y + 1.0f),
+                             m_pD2D->m_pBrush.Get(), 1.0f);
       }
     }
     if (m_layout->ShouldDisplayStatusIcon()) {
