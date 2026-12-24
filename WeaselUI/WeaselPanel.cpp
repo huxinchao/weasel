@@ -513,7 +513,6 @@ void WeaselPanel::DoPaint() {
                              m_pD2D->m_pBrush.Get(), 1.0f);
       }
     }
-    
     if (m_layout->ShouldDisplayStatusIcon()) {
       ComPtr<ID2D1Bitmap1> pBitmap;
 #define LOADICON(x, icon, id) LoadIconIfNeed(m_##x, m_style.##x, icon, id)
