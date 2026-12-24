@@ -1409,6 +1409,7 @@ static bool _UpdateUIStyleColor(RimeConfig* config,
     COLOR("hilited_comment_text_color", style.hilited_comment_text_color,
           style.hilited_label_text_color);
     COLOR("hilited_mark_color", style.hilited_mark_color, 0);
+    COLOR("separator_color", style.separator_color, 0);
 #undef COLOR
     return true;
   }
