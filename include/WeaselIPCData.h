@@ -428,7 +428,8 @@ struct UIStyle {
         hilited_comment_text_color != st.hilited_comment_text_color ||
         hilited_mark_color != st.hilited_mark_color ||
         prevpage_color != st.prevpage_color ||
-        nextpage_color != st.nextpage_color || separator_color != st.separator_color || client_caps != st.client_caps);
+        nextpage_color != st.nextpage_color || 
+        separator_color != st.separator_color || client_caps != st.client_caps);
   }
 };
 }  // namespace weasel
