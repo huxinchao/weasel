@@ -365,6 +365,7 @@ struct UIStyle {
         hilited_mark_color(0),
         prevpage_color(0),
         nextpage_color(0),
+        separator_color(0),
         baseline(0),
         linespacing(0),
         client_caps(0) {}
@@ -427,7 +428,7 @@ struct UIStyle {
         hilited_comment_text_color != st.hilited_comment_text_color ||
         hilited_mark_color != st.hilited_mark_color ||
         prevpage_color != st.prevpage_color ||
-        nextpage_color != st.nextpage_color || client_caps != st.client_caps);
+        nextpage_color != st.nextpage_color || separator_color != st.separator_color || client_caps != st.client_caps);
   }
 };
 }  // namespace weasel
@@ -504,6 +505,7 @@ void serialize(Archive& ar, weasel::UIStyle& s, const unsigned int version) {
   ar & s.hilited_mark_color;
   ar & s.prevpage_color;
   ar & s.nextpage_color;
+  ar & s.separator_color;
   // per client
   ar & s.client_caps;
   ar & s.baseline;
