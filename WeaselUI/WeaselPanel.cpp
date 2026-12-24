@@ -499,6 +499,21 @@ void WeaselPanel::DoPaint() {
     if (m_candidateCount) {
       _DrawCandidates();
     }
+    if (!m_layout->IsInlinePreedit() && !m_ctx.preedit.empty() &&
+        m_candidateCount && COLORNOTTRANSPARENT(m_style.separator_color)) {
+      CRect& rc = m_layout->GetContentRect();
+      CRect& cand0 = m_layout->GetCandidateRect(0);
+      float y = (float)((prc.bottom + cand0.top) / 2) + 0.5f;
+      float inset = (float)DPI_SCALE(m_style.border) + (float)DPI_SCALE(4);
+      float x1 = (float)rc.left + inset;
+      float x2 = (float)rc.right - inset;
+      if (x2 > x1) {
+        m_pD2D->SetBrushColor(m_style.separator_color);
+        m_pD2D->dc->DrawLine(D2D1::Point2F(x1, y), D2D1::Point2F(x2, y),
+                             m_pD2D->m_pBrush.Get(), 1.0f);
+      }
+    }
+    
     if (m_layout->ShouldDisplayStatusIcon()) {
       ComPtr<ID2D1Bitmap1> pBitmap;
 #define LOADICON(x, icon, id) LoadIconIfNeed(m_##x, m_style.##x, icon, id)
