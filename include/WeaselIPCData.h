@@ -291,6 +291,7 @@ struct UIStyle {
   int hilited_mark_color;
   int prevpage_color;
   int nextpage_color;
+  int separator_color;
   // per client
   int client_caps;
   int baseline;
